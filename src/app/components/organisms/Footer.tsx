@@ -19,26 +19,23 @@ export const Footer: React.FC = () => {
             {/* Contacts section */}
             <div className="text-left mb-8 md:mb-0">
               <h3 className="text-lg mb-2">Contacts</h3>
-              <p className="text-sm">Email: contato@example.com</p>
               <a href="https://raqueldebiase.eu/" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-white text-sm">
                 raqueldebiase.eu
               </a>
               <div className="mt-2">
-                <a href="#" className="text-blue-400 hover:underline">LinkedIn</a> | 
-                <a href="#" className="text-blue-400 hover:underline"> GitHub</a>
+                <a href="https://www.linkedin.com/in/raqueldebiase/" className="text-blue-400 hover:underline">LinkedIn</a> | 
+                <a href="https://github.com/raqueldebiase" className="text-blue-400 hover:underline"> GitHub</a>
               </div>
             </div>
 
             {/* MET Info section */}
             <div className="text-left mb-8 md:mb-0">
-              <h3 className="text-lg mb-2">MET informations</h3>
-              <p className="text-sm">Email: contato@example.com</p>
-              <a href="https://raqueldebiase.eu/" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-white text-sm">
-                raqueldebiase.eu
+              <h3 className="text-lg mb-2">The Met</h3>
+              <a href="https://www.metmuseum.org/" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-white text-sm">
+                metmuseum.org
               </a>
               <div className="mt-2">
-                <a href="#" className="text-blue-400 hover:underline">LinkedIn</a> | 
-                <a href="#" className="text-blue-400 hover:underline"> GitHub</a>
+                <a href="https://metmuseum.github.io/" className="text-blue-400 hover:underline">Collection API</a>
               </div>
             </div>
 
@@ -46,9 +43,9 @@ export const Footer: React.FC = () => {
             <div className="text-left mb-8 md:mb-0">
               <h3 className="text-lg mb-2">Links</h3>
               <ul className="space-y-1 text-sm">
-                <li><a href="/about" className="hover:underline">About us</a></li>
-                <li><a href="/contact" className="hover:underline">Contacts</a></li>
-                <li><a href="/privacy" className="hover:underline">Private Politics</a></li>
+                <li><a href="/#gallery" className="hover:underline">Gallery</a></li>
+                <li><a href="/#temporary-exhibitions" className="hover:underline">Exhibitions</a></li>
+                <li><a href="/#about" className="hover:underline">About this project</a></li>
               </ul>
             </div>
           </div>

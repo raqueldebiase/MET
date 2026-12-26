@@ -8,13 +8,9 @@ export const SubHero: React.FC = () => {
   return (
     <section className="pb-2 flex flex-col md:justify-end justify-center items-end md:mt-48 gap-8 md:gap-0">
       <div className="backdrop-blur-md bg-white/30 rounded-sm p-4 md:p-8 md:w-2/4 mb-4 tracking-wider">
-        <h2 className="text-2xl mb-8 ">Título da Sessão</h2>
+        <h2 className="text-2xl mb-8 ">An open collection, curated</h2>
         <p>
-          Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor
-          interdum ullamcorper. Phasellus mattis, nulla et ultricies accumsan, dui
-          quam blandit metus, sed lobortis diam orci nec neque. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor
-          interdum ullamcorper. Phasellus mattis, nulla et ultricies accumsan, dui
-          quam blandit metus, sed lobortis diam orci nec neque.
+          The Met shares images and object data from its collection through a public API. This project uses that data to bring works together around a theme, the way an exhibition does, and keeps the object record next to each image.
         </p>
       </div>
 

@@ -9,10 +9,10 @@ interface LayoutProps {
 
 export default function RootLayout({ children }: LayoutProps) {
   return (
-    <html lang="pt-BR">
+    <html lang="en">
       <head>
-        <title>Virtual Exposition MET</title>
-        <meta name="description" content="Explore a Exposição Virtual interativa" />
+        <title>Virtual Exhibitions | The Met Collection</title>
+        <meta name="description" content="Themed virtual exhibitions built with The Metropolitan Museum of Art Collection API" />
       </head>
       <body className="relative">
         <Header />

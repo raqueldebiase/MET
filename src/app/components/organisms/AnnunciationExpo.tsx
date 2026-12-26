@@ -100,7 +100,7 @@ const AnnunciationExpo: React.FC = () => {
         </div>
       )}
       {error && <p className="text-red-500 text-center">{error}</p>}
-      {!loading && !error && sortedData.length === 0 && <p className="text-center">Nenhuma obra encontrada.</p>}
+      {!loading && !error && sortedData.length === 0 && <p className="text-center">No works found.</p>}
 
       {!loading && !error && sortedData.length > 0 && (
         <>

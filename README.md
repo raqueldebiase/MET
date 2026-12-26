@@ -1,41 +1,50 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Virtual Exhibitions: The Met Collection
 
-## Getting Started
+Themed virtual exhibitions built with Next.js, TypeScript and the public [Collection API](https://metmuseum.github.io/) of The Metropolitan Museum of Art.
 
-First, run the development server:
+Museum APIs return individual records. An exhibition needs a theme, a selection and context. This project joins the two: works are chosen around a subject, and each image stays next to its object record.
+
+## Features
+
+- **Gallery:** six paintings picked at random from the Met collection on each visit
+- **Heavenly Heralds:** the Annunciation in Renaissance and Medieval art
+- **Capital Letters:** decorated initials in manuscripts and book pages
+- **Object record:** artist, date, place, medium, dimensions, collection and public domain status
+- **Image zoom** on desktop and an expanded view on mobile
+
+## Technologies
+
+Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Axios, React Slick, Jest and React Testing Library.
+
+## How it works
+
+- `src/app/hooks/useArtworkById.ts` loads the works selected for an exhibition, removes repeated IDs and skips records without an image.
+- `src/app/hooks/useArtworkByHighlight.ts` picks random records from a search until it has six with images.
+- Exhibitions sort works by the first four-digit year in the date field. The API returns dates as free text, such as "ca. 1465–70", so a date like "15th century" is placed first.
+- Components follow atomic design: atoms, molecules, organisms and templates.
+
+## Run it locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open <http://localhost:3000>. No API key is needed.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm test       # component tests
+npm run build  # production build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Possible next steps
 
-## Learn More
+- Parse centuries and date ranges so that sorting is accurate
+- Load records on the server and cache them, to make fewer API requests
+- Test the data hooks, including failed requests
 
-To learn more about Next.js, take a look at the following resources:
+## Credits
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Images and data come from The Metropolitan Museum of Art. Check the public domain status of each work before reusing its image. This is a personal project, not affiliated with the museum.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-
-
-#
-react-icons
-react inner image zoom
+Made by [Raquel De Biase](https://github.com/raqueldebiase).

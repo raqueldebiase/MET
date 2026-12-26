@@ -14,6 +14,7 @@ const mockArtwork: ArtworkByHighlight = {
   geographyType: 'Europe', // Opcional, mas é uma boa prática incluí-lo
   linkResource: 'https://www.metmuseum.org/art/collection/search/437202',
   city: 'New York',
+  country: '',
 };
 
 describe('ArtCard', () => {
