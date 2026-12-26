@@ -15,6 +15,8 @@ export const ArtGallery: React.FC = () => {
         <div className="col-span-1 sm:col-span-2 md:col-span-3 flex items-center justify-center h-full">
           <LoadingSpinner />
         </div>
+      ) : artworks.length === 0 ? (
+        <p className="col-span-full text-center">The works could not be loaded. Please try again later.</p>
       ) : (
         artworks.map((art) => (
           <ArtCard

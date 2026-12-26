@@ -38,8 +38,9 @@ export const useArtworkByHighlight = () => {
 
       try {
         // Buscar IDs de várias obras
+        // O MET desativou /v1/search em 1/10/2026. A versão v1.1 devolve os IDs em páginas de até 500.
         const searchResponse = await axios.get(
-          'https://collectionapi.metmuseum.org/public/collection/v1/search?q=paintings&hasImages=true'
+          'https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=paintings&hasImages=true&offset=0&limit=500'
         );
         const allObjectIds: number[] = searchResponse.data.objectIDs;
 
