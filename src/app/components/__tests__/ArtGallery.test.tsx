@@ -1,8 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import { ArtGallery } from '../organisms/ArtGallery';
-import { useArtworkByHighlight } from '@/app/hooks/useArtworkByHighlight';
+import { useArtworkByHighlight } from '../../hooks/useArtworkByHighlight';
 
-jest.mock('@/app/hooks/useArtworkByHighlight');
+jest.mock('../../hooks/useArtworkByHighlight', () => ({
+  useArtworkByHighlight: jest.fn(),
+}));
 
 const mockHook = useArtworkByHighlight as jest.Mock;
 
