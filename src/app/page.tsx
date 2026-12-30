@@ -1,6 +1,5 @@
 'use client';
 
-import { useState, useEffect } from 'react';
 import { Hero } from './components/organisms/Hero';
 import { SubHero } from './components/organisms/SubHero';
 import { Gallery } from './components/organisms/Gallery';
@@ -8,57 +7,13 @@ import { TemporaryExhibitions } from './components/organisms/TemporaryExhibition
 import { About } from './components/organisms/About';
 
 export default function Page() {
-  const [scrollY, setScrollY] = useState(0);
-  const [sectionHeight, setSectionHeight] = useState('100vh'); 
-  const [isMobile, setIsMobile] = useState(false);
-
-  // Detecta se estamos no mobile e ajusta isMobile
-  useEffect(() => {
-    const handleResize = () => {
-      setIsMobile(window.innerWidth < 768);
-    };
-
-    window.addEventListener('resize', handleResize);
-    handleResize(); // Chama ao carregar a página para definir o estado inicial
-
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  // Track scroll position e aplica o zoom baseado no dispositivo
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrollY(window.scrollY);
-
-      const zoomLevel = isMobile
-        ? Math.max(40, 70 - window.scrollY * 0.5) // Mobile zoom (90-120%)
-        : Math.max(75, 120 - window.scrollY * 0.5); // Desktop zoom (75-120%)
-
-      const img = new Image();
-      img.src = '/img/bg/hero.png'; 
-
-      img.onload = () => {
-        const imgHeight = img.height * (zoomLevel / 100);
-        setSectionHeight(`${imgHeight}px`);
-      };
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Chama uma vez para definir o estado inicial
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, [scrollY, isMobile]); // Atualiza com base no scroll e no dispositivo
-
   return (
     <>
       <section
-        className="relative text-gray-100 bg-center bg-no-repeat md:h-screen flex"
+        className="relative text-gray-100 bg-center bg-no-repeat flex"
         style={{
-          backgroundImage: 'url(/img/bg/hero.png)',
+          backgroundImage: 'url(/img/bg/hero.jpg)',
           backgroundSize: 'cover', // Mantém cover para desktop e mobile
-          height: sectionHeight,
-          transition: 'height 0.5s ease-out',
         }}
       >
 

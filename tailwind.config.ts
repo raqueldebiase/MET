@@ -14,7 +14,7 @@ const config: Config = {
         white: '#FFFFFF',
       },
       backgroundImage: {
-        'hero-pattern': "url('/img/bg/hero.png')",
+        'hero-pattern': "url('/img/bg/hero.jpg')",
         'dutch-exhibition': "url('/img/bg/theAnnunciation.jpg')",
         'manuscript-exhibition': "url('/img/bg/capitalLetter.jpg')",
         'expo-1': "url('/img/bg/bg-expo1.jpg')",
