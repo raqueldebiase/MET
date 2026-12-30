@@ -19,8 +19,8 @@ export const Footer: React.FC = () => {
             {/* Contacts section */}
             <div className="text-left mb-8 md:mb-0">
               <h3 className="text-lg mb-2">Contacts</h3>
-              <a href="https://raqueldebiase.eu/" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-white text-sm">
-                raqueldebiase.eu
+              <a href="https://raqueldebiase.com/" target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-white text-sm">
+                raqueldebiase.com
               </a>
               <div className="mt-2">
                 <a href="https://www.linkedin.com/in/raqueldebiase/" className="text-blue-400 hover:underline">LinkedIn</a> | 
