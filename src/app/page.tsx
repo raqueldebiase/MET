@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { Hero } from './components/organisms/Hero';
 import { SubHero } from './components/organisms/SubHero';
 import { Gallery } from './components/organisms/Gallery';
@@ -7,6 +8,21 @@ import { TemporaryExhibitions } from './components/organisms/TemporaryExhibition
 import { About } from './components/organisms/About';
 
 export default function Page() {
+  const [scrollY, setScrollY] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const handleScroll = () => {
+      setScrollY(Math.max(0, window.scrollY));
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    handleScroll();
+
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <>
       <section
@@ -14,6 +30,7 @@ export default function Page() {
         style={{
           backgroundImage: 'url(/img/bg/hero.jpg)',
           backgroundSize: 'cover', // Mantém cover para desktop e mobile
+          backgroundPosition: `center calc(50% + ${scrollY * 0.4}px)`,
         }}
       >
 
