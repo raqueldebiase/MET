@@ -39,13 +39,15 @@ export const useArtworkByHighlight = () => {
       try {
         // Buscar IDs de várias obras
         const searchResponse = await axios.get(
-          'https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=paintings&hasImages=true&offset=0&limit=500'
+          'https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=paintings&medium=Paintings&hasImages=true&offset=0&limit=500'
         );
         const allObjectIds: number[] = searchResponse.data.objectIDs;
 
+        const shuffledIds = getRandomElements(allObjectIds, allObjectIds.length);
+
         while (validArtworks.length < 6 && attempts < 5) {
           
-          const randomObjectIds = getRandomElements(allObjectIds, 50);
+          const randomObjectIds = shuffledIds.slice(attempts * 12, attempts * 12 + 12);
 
           const artworksData = await Promise.all(
             randomObjectIds.map(async (id: number) => {

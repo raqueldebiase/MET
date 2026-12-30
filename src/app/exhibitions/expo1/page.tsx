@@ -33,9 +33,9 @@ const Expo1Page = () => {
         <div className="mt-8 salmo text-center flex items-center">
           <p className="text-gray-300  italic">
             26 In the sixth month, the angel Gabriel was sent from God to a city in Galilee called Nazareth,
-            27 to a virgin betrothed to a man of the house of David, whose name was Joseph; the virgins name was Mary.
+            27 to a virgin betrothed to a man of the house of David, whose name was Joseph; the virgin&apos;s name was Mary.
             28 And coming to her, the angel said, Rejoice, highly favored one! The Lord is with you. 29 But when she saw him, she was greatly troubled at his words and wondered what kind of greeting this might be.
-            30 Then the angel said to her, Do not be afraid, Mary, for you have found favor with God.
+            30 Then the angel said to her, Do not be afraid, Mary, for you have found favor with God. (Luke 1:26-30)
           </p>
         </div>
       </div>

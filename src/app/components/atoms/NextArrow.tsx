@@ -10,7 +10,7 @@ interface ArrowProps {
 const NextArrow: React.FC<ArrowProps> = ({ className, onClick }) => {
   return (
     <div
-      className={`${className} custom-next-arrow `} onClick={onClick}
+      className={`${className} custom-next-arrow `}
     >
       <ButtonNext onClick={onClick}/>
     </div>

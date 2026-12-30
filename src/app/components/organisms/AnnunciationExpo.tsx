@@ -3,6 +3,7 @@
 
 import React, { useState, useRef, useEffect } from 'react';
 import { useArtworkById } from '@/app/hooks/useArtworkById';
+import { useSliderNavigation } from '@/app/hooks/useSliderNavigation';
 import ExpoCard from '@/app/components/molecules/ExpoCard';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
@@ -26,13 +27,15 @@ const AnnunciationExpo: React.FC = () => {
   const detailsRef = useRef<HTMLDivElement | null>(null);
   const sliderContainerRef = useRef<HTMLDivElement | null>(null); 
 
+  useSliderNavigation(sliderContainerRef, sliderRef, loading);
+
   const settings = {
     dots: false,
     infinite: true,
     speed: 500,
     slidesToShow: 3,
     slidesToScroll: 1,
-    swipe: false,
+    swipe: true,
     arrows: false,
     autoplay: true,
     autoplaySpeed: 6000,
@@ -71,6 +74,14 @@ const AnnunciationExpo: React.FC = () => {
     setSelectedArtwork(null);
   };
 
+  const pauseSlider = () => {
+    sliderRef.current?.slickPause();
+  };
+
+  const playSlider = () => {
+    sliderRef.current?.slickPlay();
+  };
+
   const goToNext = () => {
     sliderRef.current?.slickNext();
   };
@@ -79,18 +90,8 @@ const AnnunciationExpo: React.FC = () => {
     sliderRef.current?.slickPrev();
   };
 
-  
-  const extractYear = (dateStr: string) => {
-    const yearMatch = dateStr.match(/\d{4}/); // Encontra o primeiro grupo de 4 dígitos
-    return yearMatch ? parseInt(yearMatch[0], 10) : null;
-  };
-
   // Ordena as obras por data, do mais antigo ao mais recente
-  const sortedData = data?.sort((a, b) => {
-    const yearA = extractYear(a.objectDate || '') || 0; // Se não houver data, assume 0 (muito antigo)
-    const yearB = extractYear(b.objectDate || '') || 0;
-    return yearA - yearB;
-  });
+  const sortedData = data?.sort((a, b) => a.objectBeginDate - b.objectBeginDate);
 
   return (
     <div className="mx-auto md:pt-24" style={{ scrollBehavior: 'smooth' }}> 
@@ -104,7 +105,7 @@ const AnnunciationExpo: React.FC = () => {
 
       {!loading && !error && sortedData.length > 0 && (
         <>
-          <div id="slider-container" className="relative overflow-hidden relative mx-auto mb-2" ref={sliderContainerRef}>
+          <div id="slider-container" className="relative overflow-hidden relative mx-auto mb-2" ref={sliderContainerRef} onTouchStart={pauseSlider} onFocus={pauseSlider} onBlur={playSlider}>
             <Slider ref={sliderRef} {...settings}>
               {sortedData.map((art) => (
                 <div key={art.id} className="relative">

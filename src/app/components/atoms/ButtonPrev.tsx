@@ -8,7 +8,7 @@ interface ButtonPrevProps {
 
 export const ButtonPrev: React.FC<ButtonPrevProps> = ({ onClick }) => {
   return (
-    <button onClick={onClick} className="p-4 bg-gray-200 text-primary rounded-full bg-opacity-70 text-lg">
+    <button onClick={onClick} aria-label="Previous" className="p-4 bg-gray-200 text-primary rounded-full bg-opacity-70 text-lg">
       <IoIosArrowBack />
     </button>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from "react";
-import axios from "axios";
+import axios, { AxiosResponse } from "axios";
 
 
 
@@ -10,6 +10,7 @@ export interface Artwork {
   title: string;
   imageUrl: string;
   objectDate: string;
+  objectBeginDate: number;
   isPublicDomain?: boolean;
   artistDisplayName: string;
   dimensions: string;
@@ -21,6 +22,17 @@ export interface Artwork {
   country: string;
 }
 
+const getArtwork = async (id: number, attempt = 1): Promise<AxiosResponse> => {
+  try {
+    return await axios.get(
+      `https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`
+    );
+  } catch (error) {
+    if (attempt === 3) throw error;
+    await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+    return getArtwork(id, attempt + 1);
+  }
+};
 
 export const useArtworkById = (ids: number[]) => {
   const [data, setData] = useState<Artwork[]>([]);
@@ -44,21 +56,20 @@ export const useArtworkById = (ids: number[]) => {
         const artworksData = await Promise.all(
           uniqueIds.map(async (id) => {
             try {
-              const response = await axios.get(
-                `https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`
-              );
+              const response = await getArtwork(id);
               const art = response.data;
               return {
                 id: art.objectID,
                 title: art.title,
                 imageUrl: art.primaryImage,
                 objectDate: art.objectDate,
+                objectBeginDate: art.objectBeginDate,
                 isPublicDomain: art.isPublicDomain,
                 artistDisplayName: art.artistDisplayName,
                 dimensions: art.dimensions,
                 repository: art.repository,
                 medium: art.medium,
-                geographyType: art.city,
+                geographyType: art.geographyType,
                 linkResource: art.linkResource,
                 city: art.city,
                 country: art.country
@@ -77,6 +88,10 @@ export const useArtworkById = (ids: number[]) => {
           .slice(0, 40);
 
         setData(filteredArtworks as Artwork[]);
+
+        if (artworksData.every((art) => art === null)) {
+          setError('The works could not be loaded.');
+        }
       } catch (error) {
         console.error('Erro ao buscar as obras de arte:', error);
         setError('The works could not be loaded.');
