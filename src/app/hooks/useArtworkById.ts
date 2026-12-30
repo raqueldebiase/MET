@@ -79,7 +79,7 @@ export const useArtworkById = (ids: number[]) => {
         setData(filteredArtworks as Artwork[]);
       } catch (error) {
         console.error('Erro ao buscar as obras de arte:', error);
-        setError('Erro ao carregar as obras de arte.');
+        setError('The works could not be loaded.');
       } finally {
         setLoading(false);
         hasFetched.current = true; 

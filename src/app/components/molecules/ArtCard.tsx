@@ -23,8 +23,6 @@ export const ArtCard: React.FC<ArtCardProps> = ({ artwork, showImage = true }) =
     setShowDetails((prev) => !prev);
   };
 
-  console.log('linkResource:', linkResource); // Para depuração
-
   return (
     <div className="art-card overflow-hidden">
       {showImage && (

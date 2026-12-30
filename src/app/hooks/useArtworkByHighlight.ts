@@ -39,7 +39,7 @@ export const useArtworkByHighlight = () => {
       try {
         // Buscar IDs de várias obras
         const searchResponse = await axios.get(
-          'https://collectionapi.metmuseum.org/public/collection/v1/search?q=paintings&hasImages=true'
+          'https://collectionapi.metmuseum.org/public/collection/v1.1/search?q=paintings&hasImages=true&offset=0&limit=500'
         );
         const allObjectIds: number[] = searchResponse.data.objectIDs;
 

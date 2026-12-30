@@ -23,6 +23,7 @@ export const ArtGallery: React.FC = () => {
           />
         ))
       )}
+      {!loading && artworks.length === 0 && <p className="col-span-1 sm:col-span-2 md:col-span-3 text-center">No works found.</p>}
     </div>
   );
 };

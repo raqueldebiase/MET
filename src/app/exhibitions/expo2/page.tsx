@@ -9,7 +9,7 @@ const Expo2Page = () => {
   const exhibition = {
     title: 'Capital Letters: the right way to begin',
     description:
-      'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor interdum ullamcorper. Phasellus mattis, nulla et ultricies accumsan, dui quam blandit metus, sed lobortis diam orci nec neque.',
+      'Decorated initials in manuscripts and book pages.',
   };
 
   const imageUrl = "/img/bg/img-destak-expo2.jpg";
@@ -38,7 +38,7 @@ const Expo2Page = () => {
           <div className="col-span-1 order-2 md:order-1"> 
             <Image
               src={imageUrl}
-              alt="Exhibition Image"
+              alt="Manuscript leaf with a large decorated initial at the opening of the Book of Leviticus"
               width={600}
               height={400}
               layout="intrinsic"
@@ -51,10 +51,10 @@ const Expo2Page = () => {
           
             <div className="col-span-1 flex flex-col gap-8 order-1 md:order-2">
               <p className="">
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor interdum ullamcorper. Phasellus mattis, nulla et ultricies accumsan, dui quam blandit metus, sed lobortis diam orci nec neque.
+                Before page numbers and chapter headings were common, a large decorated letter told readers where a text began. It could be a simple coloured capital or a small painting with figures, plants and animals.
               </p>
               <p>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor interdum ullamcorper. Phasellus mattis, nulla et ultricies accumsan, dui quam blandit metus, sed lobortis diam orci nec neque.
+                This exhibition brings together initials and decorated pages from the Met collection. Compare how much space the letter takes, how it connects to the margin, and whether it still works as a letter. Select a work to see its object record.
               </p>
             </div>
             
@@ -63,11 +63,8 @@ const Expo2Page = () => {
               {showDetails && (  /* Renderizar somente quando showDetails for true */
                 <div className="flex-1 flex items-end mb-4 text-gray-400">
                   <p>
-                    The Annunciation<br />
-                    Artist: Hans Memling<br />
-                    Year: ca. 1465–70<br />
-                    Medium: Oil on wood<br />
-                    Dimensions: 73 1/4 x 45 1/4 in. (186.1 x 114.9 cm)<br />
+                    Manuscript leaf with a decorated initial<br />
+                    Opening of the Book of Leviticus, in Latin<br />
                     Metropolitan Museum of Art, New York, NY
                   </p>
                 </div>

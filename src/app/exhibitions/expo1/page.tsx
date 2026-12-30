@@ -23,10 +23,10 @@ const Expo1Page = () => {
         <div className="intro-txt mb-8 ">
           <h2 className="text-3xl md:font-bold mb-8">Introduction</h2>
           <p className="mb-8 ">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor interdum ullamcorper. Phasellus mattis, nulla et ultricies accumsan, dui quam blandit metus, sed lobortis diam orci nec neque. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor interdum ullamcorper. Phasellus mattis, nulla et ultricies accumsan, dui quam blandit metus, sed lobortis diam orci nec neque. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor interdum ullamcorper.
+            The Annunciation is the moment when the angel Gabriel tells Mary that she will bear a son. The Gospel of Luke gives the scene only a few lines, and artists had to decide the rest: the room, the gestures, the distance between the two figures.
           </p>
           <p>
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor interdum ullamcorper. Phasellus mattis, nulla et ultricies accumsan, dui quam blandit metus, sed lobortis diam orci nec neque. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor interdum ullamcorper. Phasellus mattis, nulla et ultricies accumsan, dui quam blandit metus, sed lobortis diam orci nec neque. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam tempor interdum ullamcorper.
+            This exhibition brings together versions of the scene from the Met collection, in different materials and from different periods. Look for what repeats, such as the lily, the open book and the dove, and for what each artist changes. Select a work to see its object record.
           </p>
         </div>
         

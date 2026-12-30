@@ -70,14 +70,14 @@ export default function Page() {
       </section>
       
       <Gallery
-        title="Galeria de Obras de Arte do MET"
-        description="Explore uma coleção de pinturas do Metropolitan Museum." 
+        title="Gallery"
+        description="A new selection of paintings from the Met collection on every visit." 
         id="gallery"
       />
 
       <TemporaryExhibitions
         title="Temporary Exhibitions"
-        description="Explore uma coleção de pinturas do Metropolitan Museum."
+        description="Two themed selections from the Met collection."
         id="temporary-exhibitions"
       />
 
