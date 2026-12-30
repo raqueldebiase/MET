@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import { useArtworkById } from '@/app/hooks/useArtworkById';
+import { useSliderNavigation } from '@/app/hooks/useSliderNavigation';
 import ExpoCard from '@/app/components/molecules/ExpoCard';
 import Slider from 'react-slick';
 import 'slick-carousel/slick/slick.css';
@@ -23,13 +24,15 @@ const CapitalLetters: React.FC = () => {
   const detailsRef = useRef<HTMLDivElement | null>(null);
   const sliderContainerRef = useRef<HTMLDivElement | null>(null); 
 
+  useSliderNavigation(sliderContainerRef, sliderRef, loading);
+
   const settings = {
     dots: false,
     infinite: true,
     speed: 500,
     slidesToShow: 4,
     slidesToScroll: 1,
-    swipe: false,
+    swipe: true,
     arrows: false, 
     autoplay: true,
     autoplaySpeed: 6000,
