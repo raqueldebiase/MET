@@ -9,7 +9,6 @@ import 'slick-carousel/slick/slick-theme.css';
 import { Artwork } from '@/app/hooks/useArtworkById';
 import NextArrow from '../atoms/NextArrow';
 import PrevArrow from '../atoms/PrevArrow';
-import { ButtonPause } from '../atoms/ButtonPause';
 import LoadingSpinner from '../atoms/LoadingSpinner';
 import ArtworkDetails from '../molecules/ArtworkDetails';
 import 'react-inner-image-zoom/lib/InnerImageZoom/styles.min.css';
@@ -17,7 +16,6 @@ import 'react-inner-image-zoom/lib/InnerImageZoom/styles.min.css';
 
 const CapitalLetters: React.FC = () => {
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
   const artworkIds = [472539, 811798, 469047, 479712, 467520, 468974, 468476, 469045, 32837, 463543, 466773, 469048, 467521, 469827, 479379, 468975, 469826, 467526, 466734, 461353, 476336, 466703, 466241, 467419, 466200, 466632, 469985, 476564, 461298, 910582, 466086, 463602, 468977, 32947, 467681, 472538, 479379, 472539, 474236];
 
   const { data, loading, error } = useArtworkById(artworkIds);
@@ -68,13 +66,12 @@ const CapitalLetters: React.FC = () => {
     setSelectedArtwork(null);
   };
 
-  const handlePlayToggle = () => {
-    if (isPlaying) {
-      sliderRef.current?.slickPause();
-    } else {
-      sliderRef.current?.slickPlay();
-    }
-    setIsPlaying((prev) => !prev);
+  const pauseSlider = () => {
+    sliderRef.current?.slickPause();
+  };
+
+  const playSlider = () => {
+    sliderRef.current?.slickPlay();
   };
 
   const goToNext = () => {
@@ -100,7 +97,7 @@ const CapitalLetters: React.FC = () => {
   
         {!loading && !error && sortedData.length > 0 && (
           <>
-            <div className="slider-container relative overflow-hidden relative mx-auto mb-2" ref={sliderContainerRef}>
+            <div className="slider-container relative overflow-hidden relative mx-auto mb-2" ref={sliderContainerRef} onTouchStart={pauseSlider} onFocus={pauseSlider} onBlur={playSlider}>
               <Slider ref={sliderRef} {...settings}>
                 {sortedData.map((art) => (
                   <div key={art.id} className="relative">
@@ -120,9 +117,6 @@ const CapitalLetters: React.FC = () => {
                 <PrevArrow onClick={goToPrev} />
                 <NextArrow onClick={goToNext} />
             </div>
-              <div className="flex justify-center pb-8">
-                <ButtonPause onClick={handlePlayToggle} isPlaying={isPlaying} />
-              </div>
             </div>
   
             {selectedArtwork && (

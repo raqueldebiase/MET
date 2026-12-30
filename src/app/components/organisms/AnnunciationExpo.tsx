@@ -10,14 +10,12 @@ import 'slick-carousel/slick/slick-theme.css';
 import { Artwork } from '@/app/hooks/useArtworkById';
 import NextArrow from '../atoms/NextArrow';
 import PrevArrow from '../atoms/PrevArrow';
-import { ButtonPause } from '../atoms/ButtonPause';
 import LoadingSpinner from '../atoms/LoadingSpinner';
 import 'react-inner-image-zoom/lib/InnerImageZoom/styles.min.css';
 import ArtworkDetails from '../molecules/ArtworkDetails';
 
 const AnnunciationExpo: React.FC = () => {
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
-  const [isPlaying, setIsPlaying] = useState(true);
   const artworkIds = [
     459055, 437490, 347404, 436096, 435899, 441233, 436791, 466182, 468106, 466256,
     471086, 459062, 436476, 364797, 336173, 364735, 466685, 464404
@@ -73,13 +71,12 @@ const AnnunciationExpo: React.FC = () => {
     setSelectedArtwork(null);
   };
 
-  const handlePlayToggle = () => {
-    if (isPlaying) {
-      sliderRef.current?.slickPause();
-    } else {
-      sliderRef.current?.slickPlay();
-    }
-    setIsPlaying((prev) => !prev);
+  const pauseSlider = () => {
+    sliderRef.current?.slickPause();
+  };
+
+  const playSlider = () => {
+    sliderRef.current?.slickPlay();
   };
 
   const goToNext = () => {
@@ -105,7 +102,7 @@ const AnnunciationExpo: React.FC = () => {
 
       {!loading && !error && sortedData.length > 0 && (
         <>
-          <div id="slider-container" className="relative overflow-hidden relative mx-auto mb-2" ref={sliderContainerRef}>
+          <div id="slider-container" className="relative overflow-hidden relative mx-auto mb-2" ref={sliderContainerRef} onTouchStart={pauseSlider} onFocus={pauseSlider} onBlur={playSlider}>
             <Slider ref={sliderRef} {...settings}>
               {sortedData.map((art) => (
                 <div key={art.id} className="relative">
@@ -125,9 +122,6 @@ const AnnunciationExpo: React.FC = () => {
               <PrevArrow onClick={goToPrev} />
               <NextArrow onClick={goToNext} />
           </div>
-            <div className="flex justify-center pb-8">
-              <ButtonPause onClick={handlePlayToggle} isPlaying={isPlaying} />
-            </div>
           </div>
 
           {selectedArtwork && (
