@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from "react";
-import axios from "axios";
+import axios, { AxiosResponse } from "axios";
 
 
 
@@ -22,6 +22,17 @@ export interface Artwork {
   country: string;
 }
 
+const getArtwork = async (id: number, attempt = 1): Promise<AxiosResponse> => {
+  try {
+    return await axios.get(
+      `https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`
+    );
+  } catch (error) {
+    if (attempt === 3) throw error;
+    await new Promise((resolve) => setTimeout(resolve, attempt * 1000));
+    return getArtwork(id, attempt + 1);
+  }
+};
 
 export const useArtworkById = (ids: number[]) => {
   const [data, setData] = useState<Artwork[]>([]);
@@ -45,9 +56,7 @@ export const useArtworkById = (ids: number[]) => {
         const artworksData = await Promise.all(
           uniqueIds.map(async (id) => {
             try {
-              const response = await axios.get(
-                `https://collectionapi.metmuseum.org/public/collection/v1/objects/${id}`
-              );
+              const response = await getArtwork(id);
               const art = response.data;
               return {
                 id: art.objectID,
