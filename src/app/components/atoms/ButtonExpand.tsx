@@ -16,7 +16,7 @@ export const ButtonExpand: React.FC<ButtonExpandProps> = ({ imageUrl, onClick })
   };
 
   return (
-    <button onClick={handleClick} className="px-4 py-2 border rounded-full text-lg text-gray-400 hover:bg-primary hover:border-primary hover:text-gray-100 duration-300">
+    <button onClick={handleClick} aria-label="Expand image" className="px-4 py-2 border rounded-full text-lg text-gray-400 hover:bg-primary hover:border-primary hover:text-gray-100 duration-300">
       {/* Adiciona data-testid para facilitar o teste */}
       <AiOutlineExpand data-testid="expand-icon" />
     </button>

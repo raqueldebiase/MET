@@ -10,7 +10,7 @@ interface ArrowProps {
 const PrevArrow: React.FC<ArrowProps> = ({ className, onClick }) => {
   return (
     <div
-      className={`${className} custom-prev-arrow`} onClick={onClick}>
+      className={`${className} custom-prev-arrow`}>
       <ButtonPrev onClick={onClick}/>
       
     </div>

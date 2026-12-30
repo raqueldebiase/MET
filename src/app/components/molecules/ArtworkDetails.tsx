@@ -68,6 +68,7 @@ const ArtworkDetails: React.FC<ArtworkDetailsProps> = ({ artwork, onBack }) => {
                 zoomType="click"
                 zoomScale={2}
                 zoomSrc={artwork.imageUrl}
+                imgAttributes={{ alt: artwork.title }}
                 fadeDuration={150}
                 className="rounded-sm max-h-full object-contain"
               />

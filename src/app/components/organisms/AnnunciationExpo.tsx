@@ -10,12 +10,14 @@ import 'slick-carousel/slick/slick-theme.css';
 import { Artwork } from '@/app/hooks/useArtworkById';
 import NextArrow from '../atoms/NextArrow';
 import PrevArrow from '../atoms/PrevArrow';
+import { ButtonPause } from '../atoms/ButtonPause';
 import LoadingSpinner from '../atoms/LoadingSpinner';
 import 'react-inner-image-zoom/lib/InnerImageZoom/styles.min.css';
 import ArtworkDetails from '../molecules/ArtworkDetails';
 
 const AnnunciationExpo: React.FC = () => {
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
   const artworkIds = [
     459055, 437490, 347404, 436096, 435899, 441233, 436791, 466182, 468106, 466256,
     471086, 459062, 436476, 364797, 336173, 364735, 466685, 464404
@@ -71,6 +73,15 @@ const AnnunciationExpo: React.FC = () => {
     setSelectedArtwork(null);
   };
 
+  const handlePlayToggle = () => {
+    if (isPlaying) {
+      sliderRef.current?.slickPause();
+    } else {
+      sliderRef.current?.slickPlay();
+    }
+    setIsPlaying((prev) => !prev);
+  };
+
   const goToNext = () => {
     sliderRef.current?.slickNext();
   };
@@ -79,18 +90,8 @@ const AnnunciationExpo: React.FC = () => {
     sliderRef.current?.slickPrev();
   };
 
-  
-  const extractYear = (dateStr: string) => {
-    const yearMatch = dateStr.match(/\d{4}/); // Encontra o primeiro grupo de 4 dígitos
-    return yearMatch ? parseInt(yearMatch[0], 10) : null;
-  };
-
   // Ordena as obras por data, do mais antigo ao mais recente
-  const sortedData = data?.sort((a, b) => {
-    const yearA = extractYear(a.objectDate || '') || 0; // Se não houver data, assume 0 (muito antigo)
-    const yearB = extractYear(b.objectDate || '') || 0;
-    return yearA - yearB;
-  });
+  const sortedData = data?.sort((a, b) => a.objectBeginDate - b.objectBeginDate);
 
   return (
     <div className="mx-auto md:pt-24" style={{ scrollBehavior: 'smooth' }}> 
@@ -124,6 +125,9 @@ const AnnunciationExpo: React.FC = () => {
               <PrevArrow onClick={goToPrev} />
               <NextArrow onClick={goToNext} />
           </div>
+            <div className="flex justify-center pb-8">
+              <ButtonPause onClick={handlePlayToggle} isPlaying={isPlaying} />
+            </div>
           </div>
 
           {selectedArtwork && (

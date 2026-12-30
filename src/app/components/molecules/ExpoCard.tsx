@@ -25,7 +25,7 @@ const ExpoCard: React.FC<ExpoCardProps> = ({ artwork, onClick }) => {
         className="rounded-sm mb-8 transition-transform duration-500 ease-in-out hover:scale-105"
       />
       
-      <h3 className="text-xl mb-2">{artwork.title}</h3>
+      <h3 className="text-xl mb-2"><button className="text-left">{artwork.title}</button></h3>
       <p className="text-md mb-6">{artwork.artistDisplayName || 'Unknown'}</p>
       <nav>
                     <ul className="text-md text-gray-400 ">

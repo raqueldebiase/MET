@@ -9,6 +9,7 @@ import 'slick-carousel/slick/slick-theme.css';
 import { Artwork } from '@/app/hooks/useArtworkById';
 import NextArrow from '../atoms/NextArrow';
 import PrevArrow from '../atoms/PrevArrow';
+import { ButtonPause } from '../atoms/ButtonPause';
 import LoadingSpinner from '../atoms/LoadingSpinner';
 import ArtworkDetails from '../molecules/ArtworkDetails';
 import 'react-inner-image-zoom/lib/InnerImageZoom/styles.min.css';
@@ -16,6 +17,7 @@ import 'react-inner-image-zoom/lib/InnerImageZoom/styles.min.css';
 
 const CapitalLetters: React.FC = () => {
   const [selectedArtwork, setSelectedArtwork] = useState<Artwork | null>(null);
+  const [isPlaying, setIsPlaying] = useState(true);
   const artworkIds = [472539, 811798, 469047, 479712, 467520, 468974, 468476, 469045, 32837, 463543, 466773, 469048, 467521, 469827, 479379, 468975, 469826, 467526, 466734, 461353, 476336, 466703, 466241, 467419, 466200, 466632, 469985, 476564, 461298, 910582, 466086, 463602, 468977, 32947, 467681, 472538, 479379, 472539, 474236];
 
   const { data, loading, error } = useArtworkById(artworkIds);
@@ -66,6 +68,15 @@ const CapitalLetters: React.FC = () => {
     setSelectedArtwork(null);
   };
 
+  const handlePlayToggle = () => {
+    if (isPlaying) {
+      sliderRef.current?.slickPause();
+    } else {
+      sliderRef.current?.slickPlay();
+    }
+    setIsPlaying((prev) => !prev);
+  };
+
   const goToNext = () => {
     sliderRef.current?.slickNext();
   };
@@ -74,18 +85,8 @@ const CapitalLetters: React.FC = () => {
     sliderRef.current?.slickPrev();
   };
 
-    // Função para extrair o ano de objectDate (exemplo: de '1500-1550' pegamos '1500')
-    const extractYear = (dateStr: string) => {
-      const yearMatch = dateStr.match(/\d{4}/); // Encontra o primeiro grupo de 4 dígitos
-      return yearMatch ? parseInt(yearMatch[0], 10) : null;
-    };
-  
     // Ordena as obras por data, do mais antigo ao mais recente
-    const sortedData = data?.sort((a, b) => {
-      const yearA = extractYear(a.objectDate || '') || 0; // Se não houver data, assume 0 (muito antigo)
-      const yearB = extractYear(b.objectDate || '') || 0;
-      return yearA - yearB;
-    });
+    const sortedData = data?.sort((a, b) => a.objectBeginDate - b.objectBeginDate);
 
     return (
       <div className="mx-auto md:pt-24" style={{ scrollBehavior: 'smooth' }}> {/* Adicionando a propriedade de scroll suave */}
@@ -119,6 +120,9 @@ const CapitalLetters: React.FC = () => {
                 <PrevArrow onClick={goToPrev} />
                 <NextArrow onClick={goToNext} />
             </div>
+              <div className="flex justify-center pb-8">
+                <ButtonPause onClick={handlePlayToggle} isPlaying={isPlaying} />
+              </div>
             </div>
   
             {selectedArtwork && (
