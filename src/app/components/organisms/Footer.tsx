@@ -10,7 +10,7 @@ export const Footer: React.FC = () => {
           <div className="text-left mb-8 md:mb-0 md:w-2/4">
             <h3 className="text-lg mb-2">About</h3>
             <p className="text-sm text-justify">
-              The works displayed are from the collection of the MET Museum New York, and all are publicly accessible. All copyrights belong to the authors and the MET Museum. As part of the Met&apos;s Open Access policy, you can freely copy, modify, and distribute these images, even for commercial purposes. Public domain data for this object can also be accessed using the Met&apos;s Open Access API.
+              The works displayed are from the collection of The Metropolitan Museum of Art, New York. The museum shares its data under Creative Commons Zero (CC0), as part of its Open Access policy. The images are of works in the public domain., you can freely copy, modify, and distribute these images, even for commercial purposes. Public domain data for this object can also be accessed using the Met&apos;s Open Access API.
             </p>
           </div>
 
