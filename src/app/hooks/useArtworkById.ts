@@ -10,6 +10,7 @@ export interface Artwork {
   title: string;
   imageUrl: string;
   objectDate: string;
+  objectBeginDate: number;
   isPublicDomain?: boolean;
   artistDisplayName: string;
   dimensions: string;
@@ -53,12 +54,13 @@ export const useArtworkById = (ids: number[]) => {
                 title: art.title,
                 imageUrl: art.primaryImage,
                 objectDate: art.objectDate,
+                objectBeginDate: art.objectBeginDate,
                 isPublicDomain: art.isPublicDomain,
                 artistDisplayName: art.artistDisplayName,
                 dimensions: art.dimensions,
                 repository: art.repository,
                 medium: art.medium,
-                geographyType: art.city,
+                geographyType: art.geographyType,
                 linkResource: art.linkResource,
                 city: art.city,
                 country: art.country
@@ -77,6 +79,10 @@ export const useArtworkById = (ids: number[]) => {
           .slice(0, 40);
 
         setData(filteredArtworks as Artwork[]);
+
+        if (artworksData.every((art) => art === null)) {
+          setError('The works could not be loaded.');
+        }
       } catch (error) {
         console.error('Erro ao buscar as obras de arte:', error);
         setError('The works could not be loaded.');
